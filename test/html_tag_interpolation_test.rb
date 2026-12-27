@@ -65,4 +65,18 @@ class HTMLTagInterpolationTest < Minitest::Test
     JS
   end
 
+  test "html tag value with a ternary between two strings using custom delimiters" do
+    result = EJX.compile('<div class="pad-right [[= is_lg ? "pad-top-lg" : "pad-top" ]] border"></div>', open_tag: '[[', close_tag: ']]')
+
+    assert_includes result, '__a.setAttribute("class", "pad-right " + (is_lg ? "pad-top-lg" : "pad-top") + " border");'
+  end
+
+  test "html tag value keeps the whitespace between interpolations" do
+    result = EJX.compile('<div class="<%= foo %> <%= bar %>"></div>')
+    assert_includes result, '__a.setAttribute("class", foo + " " + bar);'
+
+    result = EJX.compile("<div class='<%= foo %> <%= bar %>'></div>")
+    assert_includes result, '__a.setAttribute("class", foo + " " + bar);'
+  end
+
 end

@@ -261,12 +261,12 @@ class EJX::Template
         quoted_value = []
         scan_until(@html_tag_attr_value_double_quoted_scan)
         while match == @js_start_escape_tag
-          quoted_value << pre_match if !pre_match.strip.empty?
+          quoted_value << pre_match if !pre_match.empty?
           scan_until(@js_close_tag_scan)
           quoted_value << EJX::Template::JS.new(pre_match.strip)
           scan_until(@html_tag_attr_value_double_quoted_scan)
         end
-        quoted_value << pre_match if !pre_match.strip.empty?
+        quoted_value << pre_match if !pre_match.empty?
         rewind(1)
 
         quoted_value = EJX::Template::HTMLTag::AttributeValue.new(quoted_value)
@@ -280,12 +280,12 @@ class EJX::Template
         quoted_value = []
         scan_until(@html_tag_attr_value_single_quoted_scan)
         while match == @js_start_escape_tag
-          quoted_value << pre_match if !pre_match.strip.empty?
+          quoted_value << pre_match if !pre_match.empty?
           scan_until(@js_close_tag_scan)
           quoted_value << EJX::Template::JS.new(pre_match.strip)
           scan_until(@html_tag_attr_value_single_quoted_scan)
         end
-        quoted_value << pre_match if !pre_match.strip.empty?
+        quoted_value << pre_match if !pre_match.empty?
         rewind(1)
 
         quoted_value = EJX::Template::HTMLTag::AttributeValue.new(quoted_value)
